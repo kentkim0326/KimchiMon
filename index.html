@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김치몬 - Kimchi Mon</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8203A;
+    --red-light: #FF6B7A;
+    --red-dark: #B01020;
+    --green: #2ECC71;
+    --green-dark: #1a8a4a;
+    --yellow: #FFD700;
+    --orange: #FF8C42;
+    --purple: #9B59B6;
+    --sky: #87CEEB;
+    --cream: #FFF8F0;
+    --brown: #8B4513;
+    --white: #FFFFFF;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Nunito’, ‘Nanum Gothic’, sans-serif;
+background: var(–cream);
+overflow-x: hidden;
+cursor: default;
+}
+
+/* ====== STARS BACKGROUND ====== */
+.stars {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none;
+z-index: 0;
+overflow: hidden;
+}
+.star {
+position: absolute;
+border-radius: 50%;
+animation: twinkle 3s infinite;
+}
+@keyframes twinkle {
+0%,100% { opacity: 0.3; transform: scale(1); }
+50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* ====== COVER PAGE ====== */
+.page { display: none; position: relative; z-index: 1; }
+.page.active { display: block; }
+
+#cover {
+min-height: 100vh;
+background: linear-gradient(160deg, #1a0a0a 0%, #3d0d0d 30%, #E8203A 70%, #FF6B7A 100%);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 2rem;
+overflow: hidden;
+position: relative;
+}
+
+.cover-clouds {
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+pointer-events: none;
+}
+.cloud {
+position: absolute;
+background: rgba(255,255,255,0.08);
+border-radius: 50px;
+animation: floatCloud 8s ease-in-out infinite;
+}
+.cloud::before, .cloud::after {
+content: ‘’;
+position: absolute;
+background: inherit;
+border-radius: 50%;
+}
+.cloud:nth-child(1) { width: 200px; height: 60px; top: 10%; left: -10%; animation-delay: 0s; }
+.cloud:nth-child(2) { width: 150px; height: 45px; top: 20%; right: -5%; animation-delay: 2s; }
+.cloud:nth-child(3) { width: 120px; height: 40px; top: 70%; left: 5%; animation-delay: 4s; }
+
+@keyframes floatCloud {
+0%,100% { transform: translateX(0); }
+50% { transform: translateX(30px); }
+}
+
+.title-wrapper {
+text-align: center;
+margin-bottom: 2rem;
+position: relative;
+}
+
+.sub-title {
+font-family: ‘Fredoka One’, cursive;
+font-size: clamp(0.9rem, 2vw, 1.2rem);
+color: rgba(255,255,255,0.7);
+letter-spacing: 6px;
+text-transform: uppercase;
+margin-bottom: 0.5rem;
+animation: fadeSlideDown 1s ease both;
+}
+
+.main-title {
+font-family: ‘Fredoka One’, cursive;
+font-size: clamp(4rem, 15vw, 9rem);
+color: var(–white);
+line-height: 0.9;
+text-shadow:
+6px 6px 0px var(–red-dark),
+-3px -3px 0px rgba(0,0,0,0.3),
+0 0 60px rgba(255,107,122,0.5);
+animation: titleBounce 1s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+position: relative;
+}
+
+.title-kor {
+font-family: ‘Fredoka One’, cursive;
+font-size: clamp(2rem, 6vw, 3.5rem);
+color: var(–yellow);
+text-shadow: 3px 3px 0 var(–brown), 0 0 30px rgba(255,215,0,0.5);
+animation: fadeSlideDown 1s ease 0.3s both;
+display: block;
+margin-top: -0.5rem;
+letter-spacing: 0.1em;
+}
+
+@keyframes titleBounce {
+0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+60% { transform: scale(1.1) rotate(2deg); }
+80% { transform: scale(0.95) rotate(-1deg); }
+100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Hero Monster */
+.hero-monster {
+width: clamp(200px, 40vw, 320px);
+height: clamp(200px, 40vw, 320px);
+position: relative;
+margin: 1rem auto;
+animation: heroFloat 3s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+0%,100% { transform: translateY(0) rotate(-2deg); }
+50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+.monster-body {
+width: 100%;
+height: 100%;
+position: relative;
+}
+
+/* SVG Monster */
+.monster-svg {
+width: 100%;
+height: 100%;
+filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+}
+
+.cover-tagline {
+font-family: ‘Nunito’, sans-serif;
+font-size: clamp(1rem, 2.5vw, 1.4rem);
+color: rgba(255,255,255,0.9);
+text-align: center;
+max-width: 500px;
+line-height: 1.6;
+margin-bottom: 2rem;
+font-weight: 700;
+animation: fadeSlideDown 1s ease 0.6s both;
+}
+
+.start-btn {
+font-family: ‘Fredoka One’, cursive;
+font-size: clamp(1.3rem, 3vw, 1.8rem);
+padding: 1rem 3rem;
+background: var(–yellow);
+color: var(–red-dark);
+border: none;
+border-radius: 50px;
+cursor: pointer;
+box-shadow: 0 8px 0 #b8860b, 0 15px 30px rgba(0,0,0,0.3);
+transition: transform 0.1s, box-shadow 0.1s;
+animation: fadeSlideDown 1s ease 0.9s both, btnPulse 2s ease 2s infinite;
+letter-spacing: 1px;
+text-decoration: none;
+display: inline-block;
+}
+.start-btn:hover { transform: translateY(-3px); box-shadow: 0 11px 0 #b8860b, 0 20px 35px rgba(0,0,0,0.4); }
+.start-btn:active { transform: translateY(4px); box-shadow: 0 4px 0 #b8860b, 0 8px 20px rgba(0,0,0,0.3); }
+
+@keyframes btnPulse {
+0%,100% { transform: scale(1); }
+50% { transform: scale(1.05); }
+}
+
+.badge-count {
+position: absolute;
+top: -15px;
+right: -20px;
+background: var(–red);
+color: white;
+font-family: ‘Fredoka One’, cursive;
+font-size: 0.85rem;
+padding: 0.2rem 0.6rem;
+border-radius: 20px;
+border: 2px solid white;
+white-space: nowrap;
+animation: wiggle 2s ease-in-out infinite;
+}
+@keyframes wiggle {
+0%,100% { transform: rotate(-5deg); }
+50% { transform: rotate(5deg); }
+}
+
+/* Floating leaves decoration */
+.leaf {
+position: absolute;
+font-size: 2rem;
+animation: leafFall linear infinite;
+opacity: 0.6;
+pointer-events: none;
+}
+@keyframes leafFall {
+0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+10% { opacity: 0.6; }
+90% { opacity: 0.6; }
+100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ====== STORY PAGES ====== */
+.story-page {
+min-height: 100vh;
+position: relative;
+overflow: hidden;
+}
+
+/* Page 1 - World Map */
+.page-world {
+background: linear-gradient(180deg, #87CEEB 0%, #B8E8FF 40%, #90EE90 70%, #228B22 100%);
+}
+
+/* Page 2 - Adventure */
+.page-adventure {
+background: linear-gradient(180deg, #2d1b00 0%, #5c3a1e 30%, #8B6347 60%, #DEB887 100%);
+}
+
+/* Page 3 - Monsters */
+.page-monsters {
+background: linear-gradient(180deg, #0a0a2e 0%, #1a1a4e 50%, #2d0d3d 100%);
+}
+
+/* Page 4 - Collection */
+.page-collection {
+background: linear-gradient(135deg, #1a3a1a 0%, #2d5a2d 50%, #1a3a1a 100%);
+}
+
+/* Page 5 - Friends */
+.page-friends {
+background: linear-gradient(180deg, #FF9A9E 0%, #FECFEF 50%, #FFF0F5 100%);
+}
+
+/* Page 6 - End */
+.page-end {
+background: linear-gradient(160deg, #1a0a0a 0%, #3d0d0d 30%, #E8203A 70%, #FF6B7A 100%);
+}
+
+/* ====== STORY CONTENT ====== */
+.story-content {
+display: flex;
+flex-direction: column;
+align-items: center;
+min-height: 100vh;
+padding: 2rem;
+position: relative;
+z-index: 2;
+}
+
+.page-num {
+font-family: ‘Fredoka One’, cursive;
+font-size: 0.9rem;
+color: rgba(255,255,255,0.5);
+letter-spacing: 3px;
+text-transform: uppercase;
+margin-bottom: 1rem;
+}
+
+.story-title {
+font-family: ‘Fredoka One’, cursive;
+font-size: clamp(2rem, 5vw, 3.5rem);
+text-align: center;
+margin-bottom: 1.5rem;
+line-height: 1.2;
+}
+
+.story-panel {
+background: rgba(255,255,255,0.12);
+backdrop-filter: blur(10px);
+border: 2px solid rgba(255,255,255,0.2);
+border-radius: 24px;
+padding: 2rem;
+max-width: 800px;
+width: 100%;
+margin-bottom: 1.5rem;
+}
+
+.story-text {
+font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+line-height: 1.9;
+color: white;
+font-weight: 700;
+text-align: center;
+}
+
+.story-text.dark {
+color: #2d1b00;
+}
+
+.highlight {
+color: var(–yellow);
+font-family: ‘Fredoka One’, cursive;
+font-size: 1.1em;
+}
+
+.highlight-red { color: var(–red-light); }
+.highlight-green { color: var(–green); }
+
+/* ====== MONSTER SHOWCASE ====== */
+.monster-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+gap: 1rem;
+max-width: 900px;
+width: 100%;
+margin: 1.5rem 0;
+}
+
+.monster-card {
+background: rgba(255,255,255,0.1);
+border: 2px solid rgba(255,255,255,0.3);
+border-radius: 16px;
+padding: 1rem 0.5rem;
+text-align: center;
+cursor: pointer;
+transition: transform 0.2s, background 0.2s;
+animation: cardAppear 0.5s ease both;
+}
+.monster-card:hover {
+transform: translateY(-8px) scale(1.05);
+background: rgba(255,255,255,0.2);
+}
+
+@keyframes cardAppear {
+from { opacity: 0; transform: scale(0.5) rotate(10deg); }
+to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.monster-emoji {
+font-size: 2.5rem;
+display: block;
+margin-bottom: 0.3rem;
+animation: emojiWobble 2s ease-in-out infinite;
+}
+@keyframes emojiWobble {
+0%,100% { transform: rotate(-5deg); }
+50% { transform: rotate(5deg); }
+}
+
+.monster-name {
+font-family: ‘Fredoka One’, cursive;
+font-size: 0.8rem;
+color: var(–yellow);
+display: block;
+}
+
+.monster-name-kor {
+font-size: 0.7rem;
+color: rgba(255,255,255,0.7);
+display: block;
+}
+
+/* ====== WORLD MAP ====== */
+.world-map {
+width: 100%;
+max-width: 700px;
+background: rgba(255,255,255,0.15);
+border: 3px solid rgba(255,255,255,0.4);
+border-radius: 20px;
+padding: 1.5rem;
+margin: 1rem 0;
+}
+
+.map-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 0.8rem;
+}
+
+.map-region {
+background: rgba(255,255,255,0.15);
+border-radius: 12px;
+padding: 0.8rem;
+text-align: center;
+cursor: pointer;
+transition: transform 0.2s, background 0.2s;
+border: 2px solid rgba(255,255,255,0.2);
+}
+.map-region:hover { transform: scale(1.05); background: rgba(255,255,255,0.25); }
+
+.region-flag { font-size: 2rem; display: block; margin-bottom: 0.3rem; }
+.region-name {
+font-family: ‘Fredoka One’, cursive;
+font-size: 0.85rem;
+color: white;
+display: block;
+}
+.region-count {
+font-size: 0.7rem;
+color: var(–yellow);
+display: block;
+}
+
+/* ====== HERO CHARACTER ====== */
+.hero-scene {
+width: 100%;
+max-width: 600px;
+height: 250px;
+position: relative;
+margin: 1rem 0;
+}
+
+/* ====== POKEDEX STYLE COUNTER ====== */
+.mon-counter {
+background: linear-gradient(135deg, #d4000a, #8b0000);
+border-radius: 20px;
+padding: 1.5rem 2.5rem;
+border: 4px solid #ff4444;
+box-shadow: 0 0 30px rgba(255,0,0,0.3), inset 0 -4px 0 rgba(0,0,0,0.3);
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.mon-counter::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+background: repeating-linear-gradient(
+-45deg,
+transparent,
+transparent 10px,
+rgba(255,255,255,0.03) 10px,
+rgba(255,255,255,0.03) 20px
+);
+}
+
+.counter-screen {
+background: #001100;
+border-radius: 8px;
+padding: 0.5rem 1.5rem;
+border: 3px inset rgba(0,0,0,0.5);
+margin-bottom: 0.5rem;
+}
+
+.counter-num {
+font-family: ‘Fredoka One’, cursive;
+font-size: 3rem;
+color: #00ff41;
+text-shadow: 0 0 10px #00ff41;
+display: block;
+font-variant-numeric: tabular-nums;
+}
+
+.counter-label {
+font-family: ‘Fredoka One’, cursive;
+font-size: 1rem;
+color: rgba(255,255,255,0.8);
+}
+
+/* ====== NAVIGATION ====== */
+.nav-bar {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1rem 1.5rem;
+background: rgba(0,0,0,0.7);
+backdrop-filter: blur(10px);
+border-top: 2px solid rgba(255,255,255,0.1);
+z-index: 100;
+}
+
+.nav-btn {
+font-family: ‘Fredoka One’, cursive;
+font-size: 1.1rem;
+padding: 0.7rem 1.8rem;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+transition: transform 0.15s, box-shadow 0.15s;
+letter-spacing: 0.5px;
+}
+
+.nav-btn.prev {
+background: rgba(255,255,255,0.1);
+color: white;
+border: 2px solid rgba(255,255,255,0.3);
+}
+.nav-btn.prev:hover { transform: translateX(-3px); }
+.nav-btn.prev:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.nav-btn.next {
+background: var(–yellow);
+color: var(–red-dark);
+box-shadow: 0 4px 0 #b8860b;
+}
+.nav-btn.next:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #b8860b; }
+.nav-btn.next:active { transform: translateY(2px); box-shadow: 0 2px 0 #b8860b; }
+
+.page-dots {
+display: flex;
+gap: 0.5rem;
+}
+
+.dot {
+width: 10px; height: 10px;
+border-radius: 50%;
+background: rgba(255,255,255,0.3);
+cursor: pointer;
+transition: background 0.2s, transform 0.2s;
+}
+.dot.active { background: var(–yellow); transform: scale(1.3); }
+
+/* ====== POPUP ====== */
+.popup-overlay {
+position: fixed;
+top: 0; left: 0; right: 0; bottom: 0;
+background: rgba(0,0,0,0.8);
+z-index: 200;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 1rem;
+}
+.popup-overlay.show { display: flex; }
+
+.popup-box {
+background: linear-gradient(135deg, #1a0a2e, #2d0d3d);
+border: 3px solid var(–yellow);
+border-radius: 24px;
+padding: 2rem;
+max-width: 400px;
+width: 100%;
+text-align: center;
+box-shadow: 0 0 60px rgba(255,215,0,0.3);
+animation: popupAppear 0.3s cubic-bezier(0.36,0.07,0.19,0.97);
+}
+
+@keyframes popupAppear {
+from { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.popup-monster { font-size: 5rem; margin-bottom: 1rem; animation: heroFloat 2s ease-in-out infinite; }
+.popup-name { font-family: ‘Fredoka One’, cursive; font-size: 1.8rem; color: var(–yellow); }
+.popup-kor { font-size: 1rem; color: rgba(255,255,255,0.7); margin-bottom: 0.5rem; }
+.popup-desc { font-size: 1rem; color: white; line-height: 1.6; margin-bottom: 1.5rem; }
+.popup-power { font-family: ‘Fredoka One’, cursive; font-size: 0.9rem; color: var(–green); }
+
+.popup-close {
+font-family: ‘Fredoka One’, cursive;
+font-size: 1.1rem;
+padding: 0.7rem 2rem;
+background: var(–yellow);
+color: var(–red-dark);
+border: none;
+border-radius: 30px;
+cursor: pointer;
+box-shadow: 0 4px 0 #b8860b;
+}
+.popup-close:hover { transform: translateY(-2px); }
+
+/* Sparkle effects */
+.sparkle {
+position: absolute;
+pointer-events: none;
+animation: sparkleAnim 0.8s ease forwards;
+font-size: 1.5rem;
+z-index: 300;
+}
+@keyframes sparkleAnim {
+0% { transform: scale(0) rotate(0deg); opacity: 1; }
+50% { transform: scale(1.5) rotate(180deg) translateY(-30px); opacity: 1; }
+100% { transform: scale(0) rotate(360deg) translateY(-60px); opacity: 0; }
+}
+
+/* ====== ILLUSTRATIONS ====== */
+.scene-illustration {
+width: 100%;
+max-width: 600px;
+margin: 1rem auto;
+position: relative;
+}
+
+.floating-items {
+display: flex;
+justify-content: center;
+gap: 1rem;
+flex-wrap: wrap;
+margin: 1rem 0;
+}
+
+.float-item {
+font-size: 3rem;
+animation: heroFloat 3s ease-in-out infinite;
+}
+.float-item:nth-child(2) { animation-delay: 0.5s; }
+.float-item:nth-child(3) { animation-delay: 1s; }
+.float-item:nth-child(4) { animation-delay: 1.5s; }
+.float-item:nth-child(5) { animation-delay: 2s; }
+
+/* Character Maru */
+.character-maru {
+font-size: clamp(4rem, 12vw, 7rem);
+text-align: center;
+animation: heroFloat 3s ease-in-out infinite;
+filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+}
+
+.speech-bubble {
+background: white;
+border-radius: 20px;
+padding: 1rem 1.5rem;
+position: relative;
+max-width: 300px;
+margin: 0 auto 1rem;
+box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+.speech-bubble::after {
+content: ‘’;
+position: absolute;
+bottom: -20px;
+left: 50%;
+transform: translateX(-50%);
+border: 10px solid transparent;
+border-top-color: white;
+}
+.speech-bubble p {
+font-size: 1.1rem;
+color: #333;
+font-weight: 700;
+text-align: center;
+}
+
+/* Progress bar */
+.progress-bar-wrap {
+width: 100%;
+max-width: 400px;
+background: rgba(255,255,255,0.1);
+border-radius: 30px;
+height: 20px;
+border: 2px solid rgba(255,255,255,0.2);
+overflow: hidden;
+margin: 0.5rem auto;
+}
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–green), #7fff00);
+border-radius: 30px;
+transition: width 1s ease;
+box-shadow: 0 0 10px rgba(46,204,113,0.5);
+}
+
+/* End page */
+.end-stars {
+font-size: 3rem;
+text-align: center;
+letter-spacing: 0.5rem;
+animation: endStars 1s ease-in-out infinite alternate;
+}
+@keyframes endStars { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+.scroll-hint {
+font-family: ‘Fredoka One’, cursive;
+font-size: 0.8rem;
+color: rgba(255,255,255,0.5);
+text-align: center;
+margin-top: 0.5rem;
+animation: fadeInOut 2s ease-in-out infinite;
+}
+@keyframes fadeInOut { 0%,100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+
+/* Padding for nav bar */
+.story-content { padding-bottom: 80px; }
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 480px) {
+.monster-grid { grid-template-columns: repeat(3, 1fr); }
+.map-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Stars Background -->
+
+<div class="stars" id="starsContainer"></div>
+
+<!-- ============ PAGE 0: COVER ============ -->
+
+<div class="page active" id="page-0">
+  <div id="cover">
+    <div class="cover-clouds">
+      <div class="cloud"></div>
+      <div class="cloud"></div>
+      <div class="cloud"></div>
+    </div>
+
+```
+<!-- Falling leaves -->
+<div id="leavesContainer"></div>
+
+<div class="title-wrapper">
+  <div class="sub-title">⭐ A World Adventure Story ⭐</div>
+  <div class="main-title">Kimchi<br>Mon</div>
+  <span class="title-kor">김치몬</span>
+</div>
+
+<!-- Hero Monster SVG -->
+<div class="hero-monster">
+  <svg class="monster-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <!-- Body -->
+    <ellipse cx="150" cy="175" rx="90" ry="100" fill="#E8203A"/>
+    <!-- Leaf crown -->
+    <path d="M90 110 Q110 60 130 80 Q140 40 150 70 Q160 40 170 80 Q190 60 210 110" fill="#2ECC71" stroke="#1a8a4a" stroke-width="3"/>
+    <!-- Face glow -->
+    <ellipse cx="150" cy="160" rx="75" ry="85" fill="#FF4455" opacity="0.5"/>
+    <!-- Eyes -->
+    <ellipse cx="125" cy="155" rx="20" ry="22" fill="white"/>
+    <ellipse cx="175" cy="155" rx="20" ry="22" fill="white"/>
+    <circle cx="128" cy="155" r="12" fill="#1a1a2e"/>
+    <circle cx="178" cy="155" r="12" fill="#1a1a2e"/>
+    <circle cx="132" cy="151" r="4" fill="white"/>
+    <circle cx="182" cy="151" r="4" fill="white"/>
+    <!-- Blush -->
+    <ellipse cx="108" cy="172" rx="14" ry="8" fill="#ff8fa3" opacity="0.6"/>
+    <ellipse cx="192" cy="172" rx="14" ry="8" fill="#ff8fa3" opacity="0.6"/>
+    <!-- Mouth / smile -->
+    <path d="M120 188 Q150 215 180 188" stroke="#1a1a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- Tiny fangs -->
+    <rect x="140" y="190" width="8" height="12" rx="2" fill="white"/>
+    <rect x="152" y="190" width="8" height="12" rx="2" fill="white"/>
+    <!-- Arms -->
+    <ellipse cx="55" cy="185" rx="28" ry="18" fill="#E8203A" transform="rotate(-20 55 185)"/>
+    <ellipse cx="245" cy="185" rx="28" ry="18" fill="#E8203A" transform="rotate(20 245 185)"/>
+    <!-- Hands (tiny claws) -->
+    <circle cx="35" cy="180" r="10" fill="#c0101f"/>
+    <circle cx="265" cy="180" r="10" fill="#c0101f"/>
+    <!-- Feet -->
+    <ellipse cx="115" cy="268" rx="30" ry="15" fill="#c0101f"/>
+    <ellipse cx="185" cy="268" rx="30" ry="15" fill="#c0101f"/>
+    <!-- Kimchi leaf patterns on body -->
+    <path d="M130 200 Q140 210 135 225" stroke="#ff8c94" stroke-width="2" fill="none" opacity="0.5"/>
+    <path d="M155 205 Q165 215 160 230" stroke="#ff8c94" stroke-width="2" fill="none" opacity="0.5"/>
+    <!-- Sparkles -->
+    <text x="50" y="100" font-size="20" opacity="0.8">✨</text>
+    <text x="220" y="90" font-size="18" opacity="0.7">⭐</text>
+    <text x="240" y="140" font-size="14" opacity="0.6">✨</text>
+  </svg>
+</div>
+
+<div class="cover-tagline">
+  250가지 김치 몬스터를 잡아라!<br>
+  <em style="font-size:0.9em; opacity:0.8">Catch all 250 Kimchi Monsters!</em>
+</div>
+
+<div style="position:relative; display:inline-block;">
+  <button class="start-btn" onclick="goToPage(1)">
+    🥬 모험 시작! Start Adventure! 🥬
+  </button>
+  <div class="badge-count">250 몬스터 Monsters!</div>
+</div>
+
+<div class="scroll-hint" style="margin-top:1.5rem;">📖 작가: 어린이를 위한 세계김치이야기</div>
+```
+
+  </div>
+</div>
+
+<!-- ============ PAGE 1: THE WORLD ============ -->
+
+<div class="page" id="page-1">
+  <div class="story-page page-world">
+    <div class="story-content">
+      <div class="page-num">📖 PAGE 1</div>
+
+```
+  <div class="story-title" style="color:#1a3a1a; text-shadow: 2px 2px 0 rgba(255,255,255,0.5);">
+    🌍 세상 어딘가에…<br>
+    <span style="font-size:0.6em;">Somewhere in the World...</span>
+  </div>
+
+  <div class="character-maru">🧒</div>
+
+  <div class="speech-bubble">
+    <p>나는 <strong>마루</strong>!<br>
+    I'm <strong>Maru</strong>! 🌟<br>
+    김치몬 트레이너야!<br>
+    <em style="font-size:0.85em">Kimchi Mon Trainer!</em></p>
+  </div>
+
+  <div class="story-panel">
+    <p class="story-text dark">
+      세상의 모든 나라에는<br>
+      <span class="highlight" style="color:#c0101f;">신비로운 김치 몬스터들</span>이 살고 있어요!<br><br>
+      <em>In every country of the world,<br>
+      mysterious Kimchi Monsters are hiding!</em><br><br>
+      그들은 배추밭, 무덤 속, 냉장고 안…<br>
+      어디에나 숨어 있답니다! 🥬🌶️🥕<br>
+      <em style="font-size:0.9em">They hide in cabbage fields, underground,<br>even inside refrigerators!</em>
+    </p>
+  </div>
+
+  <div class="world-map">
+    <div style="font-family:'Fredoka One',cursive; color:var(--yellow); font-size:1.2rem; text-align:center; margin-bottom:1rem; color:#2d5a2d;">
+      🗺️ 김치몬 세계지도 / World Map
+    </div>
+    <div class="map-grid">
+      <div class="map-region" onclick="showRegion('korea')">
+        <span class="region-flag">🇰🇷</span>
+        <span class="region-name">한국</span>
+        <span class="region-count">Korea · 80마리</span>
+      </div>
+      <div class="map-region" onclick="showRegion('china')">
+        <span class="region-flag">🇨🇳</span>
+        <span class="region-name">중국</span>
+        <span class="region-count">China · 30마리</span>
+      </div>
+      <div class="map-region" onclick="showRegion('japan')">
+        <span class="region-flag">🇯🇵</span>
+        <span class="region-name">일본</span>
+        <span class="region-count">Japan · 25마리</span>
+      </div>
+      <div class="map-region" onclick="showRegion('usa')">
+        <span class="region-flag">🇺🇸</span>
+        <span class="region-name">미국</span>
+        <span class="region-count">USA · 30마리</span>
+      </div>
+      <div class="map-region" onclick="showRegion('europe')">
+        <span class="region-flag">🇪🇺</span>
+        <span class="region-name">유럽</span>
+        <span class="region-count">Europe · 40마리</span>
+      </div>
+      <div class="map-region" onclick="showRegion('others')">
+        <span class="region-flag">🌏</span>
+        <span class="region-name">기타 세계</span>
+        <span class="region-count">World · 45마리</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-items">
+    <span class="float-item">🏔️</span>
+    <span class="float-item">🌊</span>
+    <span class="float-item">🌲</span>
+    <span class="float-item">🏙️</span>
+    <span class="float-item">🏜️</span>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ============ PAGE 2: THE QUEST ============ -->
+
+<div class="page" id="page-2">
+  <div class="story-page page-adventure">
+    <div class="story-content">
+      <div class="page-num" style="color:rgba(255,220,150,0.6);">📖 PAGE 2</div>
+
+```
+  <div class="story-title" style="color: var(--yellow); text-shadow: 3px 3px 0 var(--red-dark);">
+    🗺️ 마루의 모험<br>
+    <span style="font-size:0.6em;">Maru's Great Quest</span>
+  </div>
+
+  <div class="floating-items">
+    <span class="float-item">🧒</span>
+    <span class="float-item">🎒</span>
+    <span class="float-item">📔</span>
+  </div>
+
+  <div class="story-panel">
+    <p class="story-text">
+      어느 날, 마루는 할머니에게서<br>
+      <span class="highlight">마법의 김치 도감</span>을 받았어요!<br><br>
+      <em style="opacity:0.8">One day, Maru received a magical<br>Kimchi Monster Encyclopedia from grandma!</em><br><br>
+      📔 <span class="highlight-green">"전 세계 250가지 김치몬을<br>모두 만나는 것이 꿈이란다!"</span><br>
+      <em style="opacity:0.8; font-size:0.9em">"My dream was to meet all 250<br>Kimchi Monsters in the world!"</em>
+    </p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:700px; width:100%;">
+    <div class="story-panel" style="margin-bottom:0;">
+      <p class="story-text" style="font-size:1rem;">
+        🥬 <span class="highlight">김치몬 볼</span><br>
+        Kimchi Ball<br>
+        <em style="font-size:0.85em; opacity:0.8">투명한 김치항아리 볼!<br>Transparent kimchi jar ball!</em>
+      </p>
+    </div>
+    <div class="story-panel" style="margin-bottom:0;">
+      <p class="story-text" style="font-size:1rem;">
+        📔 <span class="highlight">도감</span><br>
+        Pokédex<br>
+        <em style="font-size:0.85em; opacity:0.8">250가지 기록!<br>Record 250 monsters!</em>
+      </p>
+    </div>
+  </div>
+
+  <div class="story-panel">
+    <p class="story-text">
+      <span class="highlight">🌍 세계를 여행하며</span><br>
+      배추몬, 무몬, 갓몬…<br>모든 김치몬을 찾아라!<br><br>
+      <em style="opacity:0.8">Travel the world and find<br>Baechumon, Mumon, Gatmon...<br>Find all Kimchi Monsters!</em>
+    </p>
+  </div>
+
+  <div class="floating-items">
+    <span class="float-item">✈️</span>
+    <span class="float-item">🚂</span>
+    <span class="float-item">🚢</span>
+    <span class="float-item">🐪</span>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ============ PAGE 3: THE MONSTERS ============ -->
+
+<div class="page" id="page-3">
+  <div class="story-page page-monsters">
+    <div class="story-content">
+      <div class="page-num" style="color:rgba(255,215,0,0.5);">📖 PAGE 3</div>
+
+```
+  <div class="story-title" style="color: var(--yellow); text-shadow: 0 0 30px rgba(255,215,0,0.5);">
+    👾 김치몬 도감<br>
+    <span style="font-size:0.55em;">Kimchi Monster Encyclopedia</span>
+  </div>
+
+  <div class="story-panel" style="background:rgba(255,215,0,0.1); border-color:rgba(255,215,0,0.3);">
+    <p class="story-text" style="font-size:1rem;">
+      🃏 <span class="highlight">카드를 탭해서 김치몬을 만나보세요!</span><br>
+      <em style="opacity:0.8">Tap the cards to meet Kimchi Monsters!</em>
+    </p>
+  </div>
+
+  <div class="monster-grid" id="monsterGrid">
+    <!-- Filled by JS -->
+  </div>
+
+  <div class="mon-counter">
+    <div class="counter-screen">
+      <span class="counter-num" id="counterNum">000</span>
+    </div>
+    <span class="counter-label">/ 250 김치몬 발견! Kimchi Mons Found!</span>
+    <div class="progress-bar-wrap" style="margin-top:0.8rem;">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ============ PAGE 4: COLLECTION ============ -->
+
+<div class="page" id="page-4">
+  <div class="story-page page-collection">
+    <div class="story-content">
+      <div class="page-num" style="color:rgba(150,255,150,0.5);">📖 PAGE 4</div>
+
+```
+  <div class="story-title" style="color: #7fff00; text-shadow: 2px 2px 0 #1a3a1a, 0 0 30px rgba(127,255,0,0.3);">
+    🥗 김치의 세계<br>
+    <span style="font-size:0.55em;">The World of Kimchi</span>
+  </div>
+
+  <div class="story-panel" style="background:rgba(46,204,113,0.1); border-color:rgba(46,204,113,0.3);">
+    <p class="story-text">
+      김치몬들은 각자 <span class="highlight">특별한 힘</span>을 갖고 있어요!<br>
+      <em style="opacity:0.8">Each Kimchi Monster has special powers!</em>
+    </p>
+  </div>
+
+  <!-- Type cards -->
+  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; max-width:700px; width:100%;">
+    <div class="story-panel" style="margin-bottom:0; background:rgba(232,32,58,0.2); border-color:rgba(232,32,58,0.4);">
+      <p class="story-text" style="font-size:1rem;">
+        🌶️ <span class="highlight">매운 타입</span><br>Spicy Type<br>
+        <em style="font-size:0.8em; opacity:0.8">배추몬, 깍두기몬<br>Super powerful!</em>
+      </p>
+    </div>
+    <div class="story-panel" style="margin-bottom:0; background:rgba(135,206,235,0.2); border-color:rgba(135,206,235,0.4);">
+      <p class="story-text" style="font-size:1rem;">
+        💧 <span class="highlight" style="color:#87CEEB;">물 타입</span><br>Water Type<br>
+        <em style="font-size:0.8em; opacity:0.8">동치미몬, 물김치몬<br>Cool and refreshing!</em>
+      </p>
+    </div>
+    <div class="story-panel" style="margin-bottom:0; background:rgba(255,215,0,0.15); border-color:rgba(255,215,0,0.3);">
+      <p class="story-text" style="font-size:1rem;">
+        ⭐ <span class="highlight">전설 타입</span><br>Legendary Type<br>
+        <em style="font-size:0.8em; opacity:0.8">김장대왕몬<br>Extremely rare!</em>
+      </p>
+    </div>
+    <div class="story-panel" style="margin-bottom:0; background:rgba(46,204,113,0.2); border-color:rgba(46,204,113,0.4);">
+      <p class="story-text" style="font-size:1rem;">
+        🌿 <span class="highlight-green">풀 타입</span><br>Grass Type<br>
+        <em style="font-size:0.8em; opacity:0.8">갓몬, 열무몬<br>Healing power!</em>
+      </p>
+    </div>
+  </div>
+
+  <div class="story-panel">
+    <p class="story-text">
+      세계 각국의 어린이들이<br>
+      <span class="highlight">함께 모험</span>을 떠나요!<br><br>
+      <em style="opacity:0.8">Children from all over the world<br>go on adventures together!</em><br><br>
+      🇰🇷 한국 마루 · 🇯🇵 일본 사쿠라<br>
+      🇨🇳 중국 링링 · 🇺🇸 미국 마야<br>
+      🇫🇷 프랑스 피에르 · 🌍 세계의 친구들!
+    </p>
+  </div>
+
+  <div class="floating-items">
+    <span class="float-item">🥬</span>
+    <span class="float-item">🌶️</span>
+    <span class="float-item">🥕</span>
+    <span class="float-item">🧄</span>
+    <span class="float-item">🫚</span>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ============ PAGE 5: FRIENDSHIP ============ -->
+
+<div class="page" id="page-5">
+  <div class="story-page page-friends">
+    <div class="story-content">
+      <div class="page-num" style="color:rgba(200,100,150,0.6);">📖 PAGE 5</div>
+
+```
+  <div class="story-title" style="color: #c0101f; text-shadow: 2px 2px 0 rgba(255,150,160,0.5);">
+    💕 우정과 용기<br>
+    <span style="font-size:0.6em;">Friendship & Courage</span>
+  </div>
+
+  <div class="floating-items">
+    <span class="float-item">🧒</span>
+    <span class="float-item">👧</span>
+    <span class="float-item">👦</span>
+    <span class="float-item">🧒🏻</span>
+  </div>
+
+  <div class="story-panel" style="background:rgba(255,255,255,0.6); border-color:rgba(200,100,150,0.3);">
+    <p class="story-text dark">
+      마루와 친구들은 깨달았어요…<br><br>
+      <em>Maru and friends discovered...</em><br><br>
+      🥬 <span style="color:#c0101f; font-family:'Fredoka One',cursive;">김치몬은 나쁜 몬스터가 아니에요!</span><br>
+      <em style="font-size:0.9em">Kimchi Monsters are NOT bad!</em><br><br>
+      그들은 그냥 <strong>친구가 필요했던 거예요!</strong><br>
+      <em>They just needed a friend!</em>
+    </p>
+  </div>
+
+  <div class="story-panel" style="background:rgba(255,255,255,0.6); border-color:rgba(200,100,150,0.3);">
+    <p class="story-text dark">
+      배추몬이 말했어요:<br>
+      <span style="color:#c0101f; font-family:'Fredoka One',cursive; font-size:1.2em;">
+        "우리는 건강을 지켜줘요!<br>비타민이 가득하거든요!" 💪
+      </span><br><br>
+      <em>"We protect your health!<br>We're full of vitamins!" 💪</em><br><br>
+      전 세계 어린이들이 김치를 먹을 때마다<br>
+      <span style="color:#2ECC71; font-weight:900;">김치몬의 힘</span>이 생겨난답니다! ✨<br>
+      <em style="font-size:0.9em">Every time children eat kimchi,<br>they gain Kimchi Mon powers! ✨</em>
+    </p>
+  </div>
+
+  <div style="background:linear-gradient(135deg, #FFD700, #FFA500); border-radius:20px; padding:1.5rem; max-width:600px; width:100%; text-align:center; box-shadow: 0 10px 30px rgba(255,165,0,0.3);">
+    <p style="font-family:'Fredoka One',cursive; font-size:1.3rem; color:#5a2d00; line-height:1.7;">
+      🌟 김치몬의 약속 / Kimchi Mon's Promise 🌟<br><br>
+      <span style="font-size:0.9rem; font-weight:700;">"건강하게 먹고, 세계를 탐험하고,<br>모든 친구를 사랑하자!"</span><br>
+      <em style="font-size:0.85rem;">"Eat healthy, explore the world,<br>love every friend!"</em>
+    </p>
+  </div>
+
+  <div class="floating-items">
+    <span class="float-item">❤️</span>
+    <span class="float-item">💚</span>
+    <span class="float-item">💛</span>
+    <span class="float-item">💙</span>
+    <span class="float-item">💜</span>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ============ PAGE 6: THE END ============ -->
+
+<div class="page" id="page-6">
+  <div class="story-page page-end">
+    <div class="story-content" style="justify-content:center; text-align:center;">
+      <div class="end-stars">⭐🥬⭐</div>
+
+```
+  <div class="story-title" style="color: var(--yellow); text-shadow: 4px 4px 0 var(--red-dark), 0 0 40px rgba(255,215,0,0.4); margin:1.5rem 0;">
+    🎉 축하해요!<br>
+    <span style="font-size:0.55em;">Congratulations!</span>
+  </div>
+
+  <div class="hero-monster" style="width:200px; height:200px;">
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 20px 40px rgba(255,215,0,0.4))">
+      <ellipse cx="150" cy="175" rx="90" ry="100" fill="#FFD700"/>
+      <path d="M90 110 Q110 60 130 80 Q140 40 150 70 Q160 40 170 80 Q190 60 210 110" fill="#2ECC71" stroke="#1a8a4a" stroke-width="3"/>
+      <ellipse cx="150" cy="160" rx="75" ry="85" fill="#FFE44D" opacity="0.5"/>
+      <ellipse cx="125" cy="155" rx="20" ry="22" fill="white"/>
+      <ellipse cx="175" cy="155" rx="20" ry="22" fill="white"/>
+      <circle cx="128" cy="155" r="12" fill="#1a1a2e"/>
+      <circle cx="178" cy="155" r="12" fill="#1a1a2e"/>
+      <circle cx="132" cy="151" r="4" fill="white"/>
+      <circle cx="182" cy="151" r="4" fill="white"/>
+      <ellipse cx="108" cy="172" rx="14" ry="8" fill="#ffb347" opacity="0.6"/>
+      <ellipse cx="192" cy="172" rx="14" ry="8" fill="#ffb347" opacity="0.6"/>
+      <path d="M118 192 Q150 220 182 192" stroke="#5a2d00" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="55" cy="185" rx="28" ry="18" fill="#FFD700" transform="rotate(-20 55 185)"/>
+      <ellipse cx="245" cy="185" rx="28" ry="18" fill="#FFD700" transform="rotate(20 245 185)"/>
+      <ellipse cx="115" cy="268" rx="30" ry="15" fill="#b8960c"/>
+      <ellipse cx="185" cy="268" rx="30" ry="15" fill="#b8960c"/>
+      <text x="60" y="80" font-size="24">⭐</text>
+      <text x="210" y="75" font-size="24">✨</text>
+      <text x="240" y="140" font-size="18">🌟</text>
+      <text x="40" y="140" font-size="18">💫</text>
+    </svg>
+  </div>
+
+  <div class="story-panel" style="background:rgba(255,215,0,0.15); border-color:rgba(255,215,0,0.4);">
+    <p class="story-text">
+      마루는 드디어<br>
+      <span class="highlight">250가지 김치몬</span>을 모두 만났어요!<br><br>
+      <em style="opacity:0.8">Maru finally met all<br>250 Kimchi Monsters!</em><br><br>
+      🌍 세상은 더욱 맛있고,<br>건강하고, 행복해졌답니다! 🥬✨<br>
+      <em style="opacity:0.8">The world became more delicious,<br>healthy, and happy!</em>
+    </p>
+  </div>
+
+  <div style="background:rgba(255,255,255,0.1); border:2px solid rgba(255,255,255,0.2); border-radius:20px; padding:1.5rem; max-width:550px; width:100%;">
+    <p style="font-family:'Fredoka One',cursive; color:var(--yellow); font-size:1.1rem; margin-bottom:0.5rem;">
+      🎵 김치몬의 노래 / Kimchi Mon Song
+    </p>
+    <p style="color:white; font-size:1rem; line-height:2; font-weight:700;">
+      "배추야 무야 갓이야~<br>
+      전 세계 친구들아~ 🌍<br>
+      김치 먹고 건강하게~<br>
+      함께 모험 가자~! 🥬⭐"<br><br>
+      <em style="opacity:0.7; font-size:0.9em">"Baechu, Mu and Gat~<br>
+      Friends from all over the world~<br>
+      Eat kimchi and stay healthy~<br>
+      Let's adventure together~! 🥬⭐"</em>
+    </p>
+  </div>
+
+  <div style="margin:1.5rem 0;">
+    <div class="end-stars">🥬💛🥬</div>
+    <p style="font-family:'Fredoka One',cursive; color:rgba(255,255,255,0.8); font-size:1.5rem; margin-top:1rem;">
+      끝 · The End · 完 · 終わり · Fin
+    </p>
+  </div>
+
+  <button class="start-btn" onclick="goToPage(0)" style="font-size:1.1rem; padding:0.8rem 2rem;">
+    🔄 처음부터 Read Again
+  </button>
+
+  <div style="margin-top:1.5rem; color:rgba(255,255,255,0.4); font-size:0.8rem; line-height:1.8;">
+    🥬 김치몬 · Kimchi Mon<br>
+    세계 어린이를 위한 이야기<br>
+    A Story For Children Of The World
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- Navigation Bar -->
+
+<div class="nav-bar" id="navBar" style="display:none;">
+  <button class="nav-btn prev" id="prevBtn" onclick="navigate(-1)">◀ 이전</button>
+  <div class="page-dots" id="pageDots"></div>
+  <button class="nav-btn next" id="nextBtn" onclick="navigate(1)">다음 ▶</button>
+</div>
+
+<!-- Monster Popup -->
+
+<div class="popup-overlay" id="monsterPopup">
+  <div class="popup-box">
+    <div class="popup-monster" id="popupEmoji">🥬</div>
+    <div class="popup-name" id="popupName">배추몬</div>
+    <div class="popup-kor" id="popupKor">Baechumon</div>
+    <div class="popup-desc" id="popupDesc">설명</div>
+    <div class="popup-power" id="popupPower">⚡ 특수기: 김치 파워!</div>
+    <br>
+    <button class="popup-close" onclick="closePopup()">✅ 잡았다! Caught!</button>
+  </div>
+</div>
+
+<!-- Region Popup -->
+
+<div class="popup-overlay" id="regionPopup">
+  <div class="popup-box">
+    <div class="popup-monster" id="regionFlag">🇰🇷</div>
+    <div class="popup-name" id="regionName">한국 Korea</div>
+    <div class="popup-desc" id="regionDesc">설명</div>
+    <button class="popup-close" onclick="document.getElementById('regionPopup').classList.remove('show')">🗺️ 탐험하기! Explore!</button>
+  </div>
+</div>
+
+<script>
+// ====== DATA ======
+const monsters = [
+  // Korean Monsters
+  { e:'🥬', n:'배추몬', k:'Baechumon', d:'한국 배추밭의 왕! 강력한 김치 파워!\nKing of Korean cabbage fields!', p:'김치 태풍 / Kimchi Typhoon' },
+  { e:'🌶️', n:'고추몬', k:'Gochumon', d:'전설의 매운 몬스터!\nLegendary spicy monster!', p:'화염 파동 / Flame Wave' },
+  { e:'🥕', n:'무몬', k:'Mumon', d:'깍두기 변신 가능!\nCan transform into Kkakdugi!', p:'깍두기 공격 / Cube Strike' },
+  { e:'🧄', n:'마늘몬', k:'Maneulmon', d:'강력한 냄새 공격!\nPowerful smell attack!', p:'양기 폭발 / Allium Burst' },
+  { e:'🌿', n:'갓몬', k:'Gatmon', d:'남도의 갓 김치 몬스터!\nSouthern Gat Kimchi monster!', p:'쌉쌀 공격 / Bitter Strike' },
+  { e:'🐟', n:'젓갈몬', k:'Jeotgalmon', d:'발효의 힘으로 강해져요!\nPowered by fermentation!', p:'발효 빔 / Fermentation Beam' },
+  { e:'🫙', n:'항아리몬', k:'Hangarimon', d:'전통 옹기 속에 사는 몬스터!\nLives in traditional clay pots!', p:'숙성 파워 / Aging Power' },
+  { e:'❄️', n:'동치미몬', k:'Dongchimimon', d:'시원한 물김치 몬스터!\nCool water kimchi monster!', p:'얼음 국물 / Ice Broth' },
+  { e:'🌊', n:'열무몬', k:'Yeolmumon', d:'여름 열무김치 몬스터!\nSummer yeolmu kimchi monster!', p:'수분 공격 / Water Surge' },
+  { e:'🥒', n:'오이몬', k:'Oimon', d:'오이소박이 몬스터!\nCucumber kimchi monster!', p:'소박이 공격 / Stuffed Strike' },
+  { e:'🧅', n:'파몬', k:'Pamon', d:'파김치의 왕!\nKing of green onion kimchi!', p:'파 채찍 / Onion Whip' },
+  { e:'🍃', n:'깻잎몬', k:'Kkaennipmon', d:'깻잎김치 향기 몬스터!\nAromatic sesame leaf monster!', p:'향기 파동 / Aroma Wave' },
+  { e:'🌱', n:'시금치몬', k:'Sigeumchimon', d:'건강한 시금치 몬스터!\nHealthy spinach monster!', p:'철분 공격 / Iron Strike' },
+  { e:'💜', n:'가지몬', k:'Gajimon', d:'보라색 가지김치 몬스터!\nPurple eggplant kimchi monster!', p:'보라 빔 / Purple Beam' },
+  { e:'🫛', n:'콩잎몬', k:'Kongipmon', d:'경상도 콩잎 몬스터!\nGyngnsang bean leaf monster!', p:'콩 파워 / Bean Power' },
+  { e:'🔵', n:'고들빼기몬', k:'Godeulmon', d:'쓴맛의 전사 몬스터!\nBitter taste warrior!', p:'쓴맛 파동 / Bitter Wave' },
+  { e:'🌸', n:'보쌈몬', k:'Bossammon', d:'개성 보쌈김치 귀족 몬스터!\nNoble Bossam kimchi monster!', p:'고급 파워 / Noble Power' },
+  { e:'⚡', n:'깍두기몬', k:'Kkakdugimmon', d:'육면체 큐브 몬스터!\nCube-shaped monster!', p:'큐브 공격 / Cube Crash' },
+  { e:'🟤', n:'더덕몬', k:'Deodeokmon', d:'산삼의 친척 몬스터!\nRelative of mountain ginseng!', p:'뿌리 파워 / Root Power' },
+  { e:'🎋', n:'죽순몬', k:'Juksumon', d:'대나무 숲의 몬스터!\nBamboo forest monster!', p:'대나무 창 / Bamboo Spear' },
+
+  // World Monsters
+  { e:'🐠', n:'가자미몬', k:'Gajamimon', d:'함경도 바다 몬스터!\nHamgyong sea monster!', p:'바다 공격 / Sea Strike' },
+  { e:'🦀', n:'꽃게몬', k:'Kkotgaemon', d:'꽃게 김치 몬스터!\nFlower crab kimchi monster!', p:'집게 공격 / Claw Pinch' },
+  { e:'🌺', n:'진달래몬', k:'Jindallaemon', d:'봄의 화전 몬스터!\nSpring flower pancake monster!', p:'꽃잎 폭풍 / Petal Storm' },
+  { e:'🎍', n:'세계배추몬', k:'WorldBaechumon', d:'전 세계 배추 통합 몬스터!\nGlobal cabbage unified monster!', p:'세계 파워 / World Power' },
+  { e:'🌍', n:'김장대왕몬', k:'Kimjangmon', d:'전설의 김장 대왕!\nLegendary Kimjang Great King!', p:'김장 대폭발 / Kimjang Explosion' },
+];
+
+// Region data
+const regions = {
+  korea: { flag:'🇰🇷', name:'한국 Korea', desc:'한국은 김치의 본고장! 80가지 김치몬이 살고 있어요. 배추밭, 냉장고, 전통 항아리 속에 숨어 있답니다!\n\nKorea is the home of kimchi! 80 kinds of Kimchi Monsters live here - hiding in cabbage fields, refrigerators, and traditional clay pots!' },
+  china: { flag:'🇨🇳', name:'중국 China', desc:'중국에도 30가지 특별한 김치몬이! 만리장성과 황하 근처에서 발견됩니다.\n\nChina has 30 special Kimchi Monsters! Found near the Great Wall and Yellow River.' },
+  japan: { flag:'🇯🇵', name:'일본 Japan', desc:'일본의 25가지 김치몬은 단무지몬과 함께! 후지산과 온천에서 만날 수 있어요.\n\nJapan\'s 25 Kimchi Monsters live with Danmujimon! Meet them at Mt. Fuji and hot springs.' },
+  usa: { flag:'🇺🇸', name:'미국 USA', desc:'미국에는 30가지 퓨전 김치몬이! 타코, 버거와 함께하는 김치몬들을 찾아요.\n\nUSA has 30 fusion Kimchi Monsters! Find kimchi monsters with tacos and burgers.' },
+  europe: { flag:'🇪🇺', name:'유럽 Europe', desc:'유럽의 40가지 김치몬은 와인과 친구! 파리, 런던, 로마에서 발견할 수 있어요.\n\nEurope\'s 40 Kimchi Monsters are friends with wine! Find them in Paris, London and Rome.' },
+  others: { flag:'🌏', name:'세계 World', desc:'나머지 45가지 김치몬은 전 세계 곳곳에! 아프리카, 남미, 북극에도 있답니다!\n\nThe remaining 45 Kimchi Monsters are everywhere! Even in Africa, South America, and the Arctic!' }
+};
+
+// ====== STATE ======
+let currentPage = 0;
+const totalPages = 7;
+let caughtCount = 0;
+let caught = new Set();
+
+// ====== INIT ======
+window.onload = function() {
+  createStars();
+  createLeaves();
+  buildMonsterGrid();
+};
+
+function createStars() {
+  const container = document.getElementById('starsContainer');
+  for (let i = 0; i < 60; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 4 + 1;
+    star.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      background: ${Math.random()>0.5?'#FFD700':'white'};
+      animation-delay: ${Math.random()*3}s;
+      animation-duration: ${2+Math.random()*3}s;
+    `;
+    container.appendChild(star);
+  }
+}
+
+function createLeaves() {
+  const container = document.getElementById('leavesContainer');
+  const leafEmojis = ['🥬','🌶️','🥕','🧄','🌿'];
+  for (let i = 0; i < 12; i++) {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.textContent = leafEmojis[Math.floor(Math.random()*leafEmojis.length)];
+    leaf.style.cssText = `
+      left:${Math.random()*100}%;
+      animation-duration: ${5+Math.random()*8}s;
+      animation-delay: ${Math.random()*6}s;
+      font-size: ${1+Math.random()*1.5}rem;
+    `;
+    container.appendChild(leaf);
+  }
+}
+
+function buildMonsterGrid() {
+  const grid = document.getElementById('monsterGrid');
+  monsters.forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'monster-card';
+    card.style.animationDelay = (i*0.05)+'s';
+    card.innerHTML = `
+      <span class="monster-emoji">${m.e}</span>
+      <span class="monster-name">${m.n}</span>
+      <span class="monster-name-kor">${m.k}</span>
+    `;
+    card.onclick = () => showMonster(i, card);
+    grid.appendChild(card);
+  });
+}
+
+// ====== NAVIGATION ======
+function goToPage(n) {
+  document.getElementById('page-'+currentPage).classList.remove('active');
+  currentPage = n;
+  document.getElementById('page-'+currentPage).classList.add('active');
+  document.getElementById('navBar').style.display = currentPage === 0 ? 'none' : 'flex';
+  updateNav();
+  window.scrollTo(0,0);
+}
+
+function navigate(dir) {
+  const next = Math.max(1, Math.min(6, currentPage + dir));
+  goToPage(next);
+}
+
+function updateNav() {
+  const prev = document.getElementById('prevBtn');
+  const next = document.getElementById('nextBtn');
+  const dots = document.getElementById('pageDots');
+
+  prev.disabled = currentPage <= 1;
+  next.disabled = currentPage >= 6;
+  next.textContent = currentPage === 6 ? '🏁 끝 End' : '다음 ▶';
+
+  dots.innerHTML = '';
+  for (let i = 1; i <= 6; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === currentPage ? ' active' : '');
+    dot.onclick = () => goToPage(i);
+    dots.appendChild(dot);
+  }
+}
+
+// ====== MONSTER POPUP ======
+function showMonster(idx, card) {
+  const m = monsters[idx];
+  document.getElementById('popupEmoji').textContent = m.e;
+  document.getElementById('popupName').textContent = m.n;
+  document.getElementById('popupKor').textContent = m.k;
+  document.getElementById('popupDesc').textContent = m.d;
+  document.getElementById('popupPower').textContent = '⚡ 특수기: ' + m.p;
+  document.getElementById('monsterPopup').classList.add('show');
+
+  if (!caught.has(idx)) {
+    caught.add(idx);
+    caughtCount++;
+    card.style.background = 'rgba(46,204,113,0.3)';
+    card.style.borderColor = 'rgba(46,204,113,0.6)';
+    updateCounter();
+    createSparkles(card);
+  }
+}
+
+function closePopup() {
+  document.getElementById('monsterPopup').classList.remove('show');
+}
+
+function showRegion(key) {
+  const r = regions[key];
+  document.getElementById('regionFlag').textContent = r.flag;
+  document.getElementById('regionName').textContent = r.name;
+  document.getElementById('regionDesc').textContent = r.desc;
+  document.getElementById('regionPopup').classList.add('show');
+}
+
+function updateCounter() {
+  const num = document.getElementById('counterNum');
+  const fill = document.getElementById('progressFill');
+  num.textContent = String(caughtCount).padStart(3, '0');
+  fill.style.width = (caughtCount / 25 * 100) + '%'; // out of 25 shown
+}
+
+function createSparkles(el) {
+  const rect = el.getBoundingClientRect();
+  const emojis = ['✨','⭐','💫','🌟','❤️'];
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = emojis[i];
+    s.style.left = (rect.left + Math.random()*rect.width) + 'px';
+    s.style.top = (rect.top + Math.random()*rect.height) + 'px';
+    s.style.animationDelay = (i*0.1)+'s';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+}
+
+// Close popups on overlay click
+document.getElementById('monsterPopup').addEventListener('click', function(e) {
+  if (e.target === this) closePopup();
+});
+document.getElementById('regionPopup').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('show');
+});
+</script>
+
+</body>
+</html>
